@@ -36,7 +36,6 @@ commands from the full `OpenSSH-FinalProject` checkout.
 | [`readconf.h`](readconf.h) | Added the `handshake_summary` field to the SSH client’s options structure. |
 | [`readconf.c`](readconf.c) | Registered the keyword and reused OpenSSH’s yes/no parser. The setting defaults to `no`, can be enabled through `-o` or `ssh_config`, and appears in `ssh -G` output. |
 | [`sshconnect.c`](sshconnect.c) | Added `print_handshake_summary()` and call it when the setting is enabled, after the initial key exchange and before user authentication. |
-| [`ssh_config.5`](ssh_config.5) | Documents the setting and its default in the SSH client manual. |
 
 The summary goes to standard error (`stderr`), which keeps it separate from
 the output of remote commands on standard output (`stdout`).
