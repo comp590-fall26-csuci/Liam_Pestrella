@@ -42,6 +42,41 @@ the output of remote commands on standard output (`stdout`).
 
 ### Feature demonstration
 
+### Reproduce the feature demo
+
+Run this demo from the root of the full `OpenSSH-FinalProject` checkout.
+Follow the [container guide](container/README.md) to build the `openssh-dev`
+image and configure OpenSSH before running `make`. The demo assumes an SSH
+server is listening on port 22 on the Debian VM.
+
+Start an interactive container. `--network=host` lets the client inside
+the container reach the VM’s SSH server at `127.0.0.1`.
+
+```bash
+podman run --rm -it --network=host \
+  --userns=keep-id:uid=1000,gid=1000 \
+  --volume "$PWD:/workspace" \
+  openssh-dev
+```
+
+Inside the container, build the current checkout and verify that the client starts.
+
+```bash
+make -j2 && ./ssh -V
+```
+
+Run these two checks. Replace `liam-mail` with your SSH login if needed.
+`-F /dev/null` keeps personal SSH settings from affecting the comparison.
+
+```bash
+./ssh -F /dev/null liam-mail@127.0.0.1 whoami
+./ssh -F /dev/null -o HandshakeSummary=yes liam-mail@127.0.0.1 whoami
+```
+
+After successful login, both commands print the remote username. The
+first uses the default setting and shows no summary. The second prints
+the **SSH Handshake Summary** once before user authentication.
+
 I built the modified client inside Podman and connected it to the Debian VM’s
 SSH server with `-o HandshakeSummary=yes`. The client printed:
 
