@@ -44,14 +44,27 @@ encryption, or normal SSH behavior.
 - Collect screenshots and recordings
 - Create and present the final presentation
 
-## Directory Layout
+## Directory layout
 
-- `ansible/` - Ansible inventory, playbooks, and configuration files
-- `container/` - Dockerfile or Containerfile and container documentation
-- `docs/` - Build notes, architecture notes, and project documentation
-- `recordings/` - Asciinema recordings
-- `screenshots/` - CI/CD, pull request, and feature screenshots
-- `presentation/` - Final presentation files
+```text
+FinalProject/
+├── .gitea/
+│   └── workflows/
+│       └── openssh-ci.yml    # Gitea CI workflow
+├── ansible/                  # CI infrastructure setup
+├── container/                # Podman development environment
+│   ├── Dockerfile
+│   └── README.md
+├── docs/                     # Project documentation
+├── recordings/               # Asciinema recordings
+│   └── task3.cast            # HandshakeSummary feature demo
+├── screenshots/              # Project screenshots
+├── README.md                 # Final project overview
+├── readconf.c                # Parses HandshakeSummary and sets its default
+├── readconf.h                # Declares the client option field
+├── ssh_config.5              # Documents the option in the SSH client manual
+└── sshconnect.c              # Prints the summary during connection setup
+```
 
 ## Upstream Project
 
