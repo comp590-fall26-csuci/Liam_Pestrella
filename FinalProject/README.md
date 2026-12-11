@@ -50,20 +50,28 @@ encryption, or normal SSH behavior.
 FinalProject/
 ├── .gitea/
 │   └── workflows/
-│       └── openssh-ci.yml    # Gitea CI workflow
-├── ansible/                  # CI infrastructure setup
-├── container/                # Podman development environment
-│   ├── Dockerfile
-│   └── README.md
-├── docs/                     # Project documentation
-├── recordings/               # Asciinema recordings
-│   └── task3.cast            # HandshakeSummary feature demo
-├── screenshots/              # Project screenshots
-├── README.md                 # Final project overview
-├── readconf.c                # Parses HandshakeSummary and sets its default
-├── readconf.h                # Declares the client option field
-├── ssh_config.5              # Documents the option in the SSH client manual
-└── sshconnect.c              # Prints the summary during connection setup
+│       └── openssh-ci.yml                  # Gitea CI workflow
+├── ansible/
+│   ├── inventory.ini                       # Ansible target hosts
+│   └── setup.yml                          # CI infrastructure setup
+├── container/
+│   ├── Dockerfile                         # Debian 13 development image
+│   └── README.md                          # Podman build and test instructions
+├── docs/
+│   ├── build-notes.md
+│   └── task2-notes.md
+├── recordings/
+│   ├── task1.cast                         # OpenSSH build and run
+│   └── task3.cast                         # HandshakeSummary feature demo
+├── screenshots/
+│   ├── task2-ansible-success.png
+│   ├── task2-gitea-pr-ci-success.png
+│   └── task3-handshake-summary-success.png
+├── README.md                              # Final project overview
+├── readconf.c                             # Parses HandshakeSummary and sets its default
+├── readconf.h                             # Declares the client option field
+├── ssh_config.5                           # Documents the option in the SSH client manual
+└── sshconnect.c                           # Prints the summary during connection setup
 ```
 
 ## Upstream Project
