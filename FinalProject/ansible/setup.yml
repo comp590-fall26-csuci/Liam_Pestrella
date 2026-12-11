@@ -1,0 +1,24 @@
+---
+- name: Prepare Debian for building OpenSSH
+  hosts: local
+  become: true
+
+  tasks:
+    - name: Update the APT package cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Install OpenSSH build dependencies
+      ansible.builtin.apt:
+        name:
+          - autoconf
+          - build-essential
+          - git
+          - libedit-dev
+          - libmd-dev
+          - libpam0g-dev
+          - libssl-dev
+          - pkg-config
+          - zlib1g-dev
+        state: present

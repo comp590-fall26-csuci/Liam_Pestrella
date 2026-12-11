@@ -1,0 +1,50 @@
+name: OpenSSH CI
+
+on:
+  push:
+    branches:
+      - task2-cicd
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: debian13
+
+    steps:
+      - name: Check out repository
+        env:
+          CI_TOKEN: ${{ secrets.GITEA_TOKEN }}
+        run: |
+          git init .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git -c http.extraHeader="Authorization: token $CI_TOKEN" \
+            fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+
+      - name: Configure OpenSSH
+        run: |
+          autoreconf
+          ./configure --with-pam --with-libedit
+
+      - name: Build OpenSSH
+        run: |
+          make -j"$(nproc)"
+
+      - name: Verify built programs
+        run: |
+          test -x ./ssh
+          test -x ./sshd
+          test -x ./ssh-keygen
+          ./ssh -V
+
+      - name: Test SSH key generation
+        run: |
+          TEST_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TEST_DIR"' EXIT
+          ./ssh-keygen -q -t ed25519 -N "" -f "$TEST_DIR/test_key"
+          ./ssh-keygen -l -f "$TEST_DIR/test_key.pub"
