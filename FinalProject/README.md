@@ -28,16 +28,16 @@ encryption, or normal SSH behavior.
 - Create the Gitea Actions CI/CD pipeline
 - Configure pull request checks and branch protection
 
-### Partner
+### Liam
 
 - Create the container development environment
 - Install the OpenSSH build dependencies in the container
 - Build and test OpenSSH with Podman or Docker
 - Document the container build and development process
+- Implement the `HandshakeSummary` feature
 
 ### Shared Work
 
-- Implement the `HandshakeSummary` feature
 - Add automated tests
 - Open and review the feature pull request
 - Create the final release
@@ -59,7 +59,3 @@ encryption, or normal SSH behavior.
 - Repository: https://github.com/openssh/openssh-portable
 - Starting commit: `7eb0ba1cbe23449ea2c52d8117f214a571b3af0c`
 
-## Current Status
-
-Task 1 is in progress. We are building and testing the original, unmodified
-OpenSSH source on Debian 13 before beginning feature development.
