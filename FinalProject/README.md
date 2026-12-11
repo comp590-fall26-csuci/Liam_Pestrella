@@ -44,8 +44,6 @@ the output of remote commands on standard output (`stdout`).
 
 ### Reproduce the feature demo
 
-### Reproduce the feature demo
-
 The [full OpenSSH-FinalProject repository](https://github.com/comp590-fall26-csuci/OpenSSH-FinalProject)
 contains the complete OpenSSH source, our `HandshakeSummary` implementation,
 and the container setup needed to build and run it. This `FinalProject`
