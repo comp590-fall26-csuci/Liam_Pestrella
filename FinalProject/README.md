@@ -2,10 +2,6 @@
 
 This is our COMP 590 final project using OpenSSH Portable.
 
-The original OpenSSH source code is kept in the root of this repository. All
-course-specific infrastructure, recordings, documentation, screenshots, and
-presentation files are kept inside this `FinalProject` directory.
-
 ## Liam’s contributions
 
 I built the local OpenSSH development environment and implemented
