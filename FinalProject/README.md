@@ -44,6 +44,22 @@ the output of remote commands on standard output (`stdout`).
 
 ### Reproduce the feature demo
 
+### Reproduce the feature demo
+
+The [full OpenSSH-FinalProject repository](https://github.com/comp590-fall26-csuci/OpenSSH-FinalProject)
+contains the complete OpenSSH source, our `HandshakeSummary` implementation,
+and the container setup needed to build and run it. This `FinalProject`
+folder contains the files we changed and the evidence for grading.
+
+Clone the full repository and follow its `container/README.md` to prepare
+the development environment. Then run the demo commands below from the
+root of that checkout.
+
+```bash
+git clone https://github.com/comp590-fall26-csuci/OpenSSH-FinalProject.git
+cd OpenSSH-FinalProject
+```
+
 Run this demo from the root of the full `OpenSSH-FinalProject` checkout.
 Follow the [container guide](container/README.md) to build the `openssh-dev`
 image and configure OpenSSH before running `make`. The demo assumes an SSH
